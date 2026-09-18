@@ -34,13 +34,20 @@ codex plugin add ai-sdd@ai-sdd
 
 ## CLI 工具
 
-`PLUGIN_ROOT` 表示当前已安装 Codex 插件的实际根路径。
+`PLUGIN_ROOT` 表示当前已安装 Codex 插件的实际根路径。契约按需求名分目录存放：`SDD/contracts/<name>/<阶段契约>.md`。
 
 ```bash
-node ${PLUGIN_ROOT}/scripts/sdd.mjs gate SDD/contracts/<file>.md          # 契约校验
-node ${PLUGIN_ROOT}/scripts/sdd.mjs scaffold <P1|P1p|P2|P3|P4|P5> <name> # 生成空契约（已存在且非空则跳过，加 --force 强制覆盖）
-node ${PLUGIN_ROOT}/scripts/sdd.mjs verify-artifacts SDD/contracts/P3-impl-<name>.md  # 产物存在闸
+# 契约校验
+node ${PLUGIN_ROOT}/scripts/sdd.mjs gate SDD/contracts/<name>/P2-arch-<name>.md
+# 生成空契约（已存在且非空则跳过，加 --force 强制覆盖）
+node ${PLUGIN_ROOT}/scripts/sdd.mjs scaffold <P1|P1p|P2|P3|P4|P5> <name>
+# 产物存在闸（P3 的 file:/test: 产物是否真实存在）
+node ${PLUGIN_ROOT}/scripts/sdd.mjs verify-artifacts SDD/contracts/<name>/P3-impl-<name>.md
+# 阶段进入闸（P2+ 需上游阶段已通过 gate 并经用户确认）
+node ${PLUGIN_ROOT}/scripts/sdd.mjs can-enter <name> <P2|P3|P4|P5>
 ```
+
+其余子命令：`scan-ids`、`trace-extract`、`placeholder-scan`（扫占位符）、`detect-commands`（探测 build/test/run 命令）、`state-set` / `state-show`（读写阶段状态）。全部子命令见 `sdd.mjs` 用法输出。
 
 ## 目录结构
 

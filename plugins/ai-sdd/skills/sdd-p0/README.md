@@ -1,10 +1,10 @@
 # sdd-p0 技能
 
-SDD 流程前的开发能力就绪检查。从 Skill、MCP Server、Agent、Hook 四个维度检查项目的 Claude Code 扩展能力覆盖度，推荐并自动安装缺失项。
+SDD 流程前的开发能力就绪检查。从 Skill、MCP Server、Agent、Hook 四个维度检查项目的 Codex 扩展能力覆盖度，推荐并自动安装缺失项。
 
 ## 触发方式
 
-- 斜杠命令：`/ai-sdd:sdd-p0`
+- 显式调用：`$ai-sdd:sdd-p0`
 - 关键词：说"检查技能"、"准备开发环境"、"进入 P0"、"能力检查"
 
 ## 检查维度
