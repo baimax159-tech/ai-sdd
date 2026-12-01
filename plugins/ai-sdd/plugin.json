@@ -15,7 +15,6 @@
     "contract",
     "skill"
   ],
-  "skills": "./skills/",
   "interface": {
     "displayName": "Forge SDD",
     "shortDescription": "Guide work through a six-phase specification contract chain.",
