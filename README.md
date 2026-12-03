@@ -16,13 +16,63 @@ git clone https://github.com/baimax159-tech/ai-sdd
 cd ai-sdd
 ```
 
-本仓库不绑定具体宿主，也不包含宿主专用 marketplace 或 manifest。需要安装到具体宿主时，请回到 agent-forge 主仓库生成对应 adapter 的安装包，或按目标宿主的本地插件导入方式选择下列目录：
+前置条件：Git、Node.js 20+；以及你要使用的 AI 客户端。无需克隆主仓库。源码目录不能直接当作宿主原生插件安装，请先生成适配包。
 
-- `plugins/ai-sdd`
+### 指定 AI 终端 / 宿主
+
+`--host` 指定 AI 客户端，不是 PowerShell/Bash。以下单行命令均可在 PowerShell、Bash 或 zsh 执行，插件清单只在本机安装准备时生成：
+
+| AI 终端 / 宿主 | 参数 | 本地安装包 |
+| --- | --- | --- |
+| codex | `--host codex` | `dist/codex/ai-sdd` |
+| claude | `--host claude` | `dist/claude/ai-sdd` |
+| cursor | `--host cursor` | `dist/cursor/ai-sdd` |
+| antigravity | `--host antigravity` | `dist/antigravity/ai-sdd` |
+
+从本仓库根目录选择以下一种方式，不需要全部执行：
+
+### codex
+
+```bash
+node scripts/prepare-install.js --host codex
+cd dist/codex/ai-sdd
+codex plugin marketplace add .
+codex plugin add ai-sdd@ai-sdd
+```
+
+### claude
+
+```bash
+node scripts/prepare-install.js --host claude
+cd dist/claude/ai-sdd
+claude plugin marketplace add .
+claude plugin install ai-sdd@ai-sdd
+```
+
+### cursor
+
+```bash
+node scripts/prepare-install.js --host cursor
+cd dist/cursor/ai-sdd
+```
+
+在 Cursor 的 Customize 中选择 Import from Disk，逐个选中下列插件目录（需允许本地导入）。
+
+- `plugins/ai-sdd`（适配包中的目录，不是仓库根目录下的源码）
+
+### antigravity
+
+```bash
+node scripts/prepare-install.js --host antigravity
+cd dist/antigravity/ai-sdd
+agy plugin install ./plugins/ai-sdd
+```
+
+准备脚本只生成本地文件，不会运行宿主安装命令、自动安装依赖或修改你的宿主配置。原生安装需要对应客户端及其插件能力；如命令不可用，请先检查该客户端版本。安装后按宿主提示刷新插件或新开会话。
 
 ## 使用
 
-安装完成后，可以直接描述目标，也可以使用下表中的 Skill 调用方式。
+下表为宿主无关的 Skill 标识；具体调用前缀请以生成安装包的 README.md 为准。安装后也可以直接描述目标。
 
 ## ai-sdd
 
@@ -41,6 +91,6 @@ Spec-driven development toolkit with a six-phase contract workflow.
 
 ## 更新与维护
 
-本仓库用于保存可复用的插件源码。上游版本更新后，重新拉取或同步本仓库即可；宿主适配在实际安装时完成。
+更新时回到本仓库根目录执行 `git pull --ff-only`，再运行相同的 `node scripts/prepare-install.js --host <宿主>`，并按新安装包 README 更新或重新导入插件。只拉取源码不等于宿主安装副本已更新。`dist/` 是可重新生成的本机产物，不提交到仓库；准备失败不会替换上一次可用安装包。
 
 仓库地址：https://github.com/baimax159-tech/ai-sdd
