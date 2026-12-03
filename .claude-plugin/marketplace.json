@@ -1,0 +1,16 @@
+{
+  "name": "ai-sdd",
+  "owner": {
+    "name": "baimax",
+    "email": "baimax159@gmail.com"
+  },
+  "metadata": {
+    "description": "agent-forge Claude Code plugin marketplace"
+  },
+  "plugins": [
+    {
+      "name": "ai-sdd",
+      "source": "./plugins/ai-sdd"
+    }
+  ]
+}
